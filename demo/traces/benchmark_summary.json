@@ -1,0 +1,46 @@
+{
+  "mode": "replay-local",
+  "model": "llama-3.3-70b-instruct",
+  "sentry_sdk": "sentry-sdk 3.1.0",
+  "before": {
+    "trace_id": "e18f325a09d7433abd558dc1e347750e",
+    "conversation_id": "conv_tracelens_before_buggy",
+    "wall_time_s": 57.069,
+    "input_tokens": 135976,
+    "output_tokens": 675,
+    "peak_prompt_tokens": 30157,
+    "model_calls": 9,
+    "tool_calls": 8,
+    "broken_tool_calls": 6,
+    "cost_usd": 0.01652,
+    "spans": 18
+  },
+  "after": {
+    "trace_id": "7946b5da9d8741b78d3fba33c9ebb2b1",
+    "conversation_id": "conv_tracelens_after_fixed",
+    "wall_time_s": 10.157,
+    "input_tokens": 985,
+    "output_tokens": 249,
+    "peak_prompt_tokens": 556,
+    "model_calls": 3,
+    "tool_calls": 2,
+    "broken_tool_calls": 0,
+    "cost_usd": 0.000193,
+    "spans": 6
+  },
+  "improvement": {
+    "latency_reduction_pct": 82.2,
+    "input_token_reduction_pct": 99.3,
+    "peak_prompt_reduction_pct": 98.2,
+    "cost_reduction_pct": 98.8,
+    "input_token_ratio_before_over_after": 138.0,
+    "broken_tool_calls_before": 6,
+    "broken_tool_calls_after": 0
+  },
+  "price_basis": {
+    "input_per_m_usd": 0.12,
+    "output_per_m_usd": 0.3
+  },
+  "answers_match": true,
+  "python": "3.13.5"
+}
