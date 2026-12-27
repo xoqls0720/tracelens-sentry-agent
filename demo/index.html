@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceLens &middot; Sentry Agent Tracing Replay</title>
+<meta name="description" content="Interactive replay of Sentry Agent Tracing spans from a research agent, before and after fixing a broken tool-call loop.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%230f6f78' stroke-width='4'/><circle cx='16' cy='16' r='5' fill='%23e07a3f'/></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="lens" aria-hidden="true"></span>
+    <div>
+      <h1>TraceLens</h1>
+      <p>Research agent trace replay &middot; spans captured from sentry-sdk</p>
+    </div>
+  </div>
+  <div class="toggle" role="tablist" aria-label="Run">
+    <button id="btn-before" class="seg active" role="tab" aria-selected="true">Before &middot; buggy run</button>
+    <button id="btn-after" class="seg" role="tab" aria-selected="false">After &middot; fixed run</button>
+    <button id="btn-compare" class="seg" role="tab" aria-selected="false">Compare</button>
+  </div>
+</header>
+
+<main>
+  <section class="proof" id="proof"></section>
+
+  <section class="cards" id="cards" aria-label="Before and after metrics"></section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="waterfall">Waterfall</button>
+    <button class="tab" data-view="conversation">Conversation replay</button>
+    <button class="tab" data-view="tokens">Token growth</button>
+  </nav>
+
+  <section id="view-waterfall" class="view">
+    <div class="split">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="wf-title">Waterfall</h2>
+          <div class="legend">
+            <span><i class="sw agent"></i>invoke_agent</span>
+            <span><i class="sw chat"></i>chat</span>
+            <span><i class="sw tool"></i>execute_tool</span>
+            <span><i class="sw err"></i>error</span>
+          </div>
+        </div>
+        <div id="waterfall" class="waterfall"></div>
+      </div>
+      <aside class="panel inspector" id="inspector">
+        <h2>Span inspector</h2>
+        <p class="muted">Select a span in the waterfall.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-conversation" class="view hidden">
+    <div class="panel">
+      <div class="panel-head"><h2 id="conv-title">Conversation replay</h2><span class="muted" id="conv-id"></span></div>
+      <div id="conversation" class="conversation"></div>
+    </div>
+  </section>
+
+  <section id="view-tokens" class="view hidden">
+    <div class="panel">
+      <div class="panel-head"><h2>Prompt tokens per model call</h2><span class="muted">gen_ai.usage.input_tokens on each gen_ai.chat span</span></div>
+      <div id="tokenchart" class="tokenchart"></div>
+    </div>
+  </section>
+
+  <section class="notes panel">
+    <h2>How to read this</h2>
+    <ol>
+      <li>Each bar is a span emitted by the official Sentry Python SDK. The root <code>gen_ai.invoke_agent</code> span holds the whole agent run; <code>gen_ai.chat</code> and <code>gen_ai.execute_tool</code> spans are its children.</li>
+      <li>In the buggy run, six <code>execute_tool fetch_sec_filing</code> spans end in error (HTTP 429). The tool handed the HTML error page back as text, so the model retried and every retry re-sent all earlier error pages.</li>
+      <li>In the fixed run, the same tool validates the response, backs off, and falls back to the XBRL company-facts mirror. One tool span, no errors, and the prompt stays small.</li>
+    </ol>
+    <p class="muted">Replay-local runs use a deterministic open-weight model simulator (llama-3.3-70b-instruct style) with modelled latency. Token counts are measured from the actual conversation text. The same instrumentation sends these spans to Sentry when <code>SENTRY_DSN</code> is set.</p>
+  </section>
+</main>
+<footer>TraceLens Research Agent &middot; open-source debugging walkthrough &middot; spans: sentry-sdk streamed envelopes</footer>
+<script src="app.js"></script>
+</body>
+</html>
