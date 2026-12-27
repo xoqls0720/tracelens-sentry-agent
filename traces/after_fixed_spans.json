@@ -1,0 +1,332 @@
+{
+  "variant": "fixed",
+  "mode": "replay-local",
+  "agent": "TraceLens Research Agent",
+  "model": "llama-3.3-70b-instruct",
+  "provider": "replay-local",
+  "conversation_id": "conv_tracelens_after_fixed",
+  "trace_id": "7946b5da9d8741b78d3fba33c9ebb2b1",
+  "question": "What was Example Corp's fiscal 2025 revenue in its latest 10-K, how did it change year over year, and which risk factors did the filing highlight?",
+  "final_answer": "Example Corp reported fiscal 2025 revenue of $412.8 billion in its 10-K (accession 0000320193-25-000079), up 7.7% from $383.3 billion a year earlier. The filing highlighted these risk factors: Customer concentration in two contract manufacturers; Export-control changes affecting accelerator shipments; Foreign-exchange exposure in EMEA revenue.",
+  "wall_time_s": 10.157,
+  "stats": {
+    "model_calls": 3,
+    "tool_calls": 2,
+    "broken_tool_calls": 0,
+    "input_tokens": 985,
+    "output_tokens": 249,
+    "upstream_attempts": 5,
+    "backoff_s": 4.0,
+    "pruned_tokens": 0,
+    "peak_prompt_tokens": 556
+  },
+  "estimated_cost_usd": 0.000193,
+  "price_basis": {
+    "input_per_m_usd": 0.12,
+    "output_per_m_usd": 0.3
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are TraceLens, a careful equity research assistant. Answer questions about public company filings using the tools provided. First call search_filings to locate the filing, then call fetch_sec_filing with the accession number. Only use figures that appear in tool results, cite the accession number, and say clearly when a filing could not be retrieved. Keep the final answer under 120 words."
+    },
+    {
+      "role": "user",
+      "content": "What was Example Corp's fiscal 2025 revenue in its latest 10-K, how did it change year over year, and which risk factors did the filing highlight?"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_01",
+          "type": "function",
+          "function": {
+            "name": "search_filings",
+            "arguments": "{\"company\": \"Example Corp\", \"form\": \"10-K\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_01",
+      "name": "search_filings",
+      "content": "{\"results\": [{\"accession\": \"0000320193-25-000079\", \"form\": \"10-K\", \"company\": \"Example Corp\", \"period_end\": \"2025-09-27\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_02",
+          "type": "function",
+          "function": {
+            "name": "fetch_sec_filing",
+            "arguments": "{\"accession\": \"0000320193-25-000079\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_02",
+      "name": "fetch_sec_filing",
+      "content": "{\"company\": \"Example Corp\", \"form\": \"10-K\", \"fiscal_year\": 2025, \"period_end\": \"2025-09-27\", \"revenue_musd\": 412800, \"prior_revenue_musd\": 383300, \"operating_income_musd\": 128400, \"risk_factors\": [\"Customer concentration in two contract manufacturers\", \"Export-control changes affecting accelerator shipments\", \"Foreign-exchange exposure in EMEA revenue\"], \"source_url\": \"https://www.sec.gov/Archives/edgar/data/example/0000320193-25-000079.txt\", \"served_from\": \"xbrl-companyfacts-mirror\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Example Corp reported fiscal 2025 revenue of $412.8 billion in its 10-K (accession 0000320193-25-000079), up 7.7% from $383.3 billion a year earlier. The filing highlighted these risk factors: Customer concentration in two contract manufacturers; Export-control changes affecting accelerator shipments; Foreign-exchange exposure in EMEA revenue."
+    }
+  ],
+  "spans": [
+    {
+      "trace_id": "7946b5da9d8741b78d3fba33c9ebb2b1",
+      "span_id": "99d04affb1409946",
+      "parent_span_id": null,
+      "name": "invoke_agent TraceLens Research Agent",
+      "op": "gen_ai.invoke_agent",
+      "status": "ok",
+      "is_segment": true,
+      "start_timestamp": 1798333276.222039,
+      "end_timestamp": 1798333286.378035,
+      "duration_ms": 10156.0,
+      "attributes": {
+        "sentry.origin": "manual",
+        "sentry.trace_lifecycle": "stream",
+        "sentry.op": "gen_ai.invoke_agent",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "TraceLens Research Agent",
+        "gen_ai.provider.name": "replay-local",
+        "gen_ai.system": "replay-local",
+        "gen_ai.request.model": "llama-3.3-70b-instruct",
+        "gen_ai.conversation.id": "conv_tracelens_after_fixed",
+        "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are TraceLens, a careful equity research assistant. Answer questions about public company filings using the tools provided. First call search_filings to locate the filing, then call fetch_sec_filing with the accession number. Only use figures that appear in tool results, cite the accession number, and say clearly when a filing could not be retrieved. Keep the final answer under 120 words.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What was Example Corp's fiscal 2025 revenue in its latest 10-K, how did it change year over year, and which risk factors did the filing highlight?\"}]}]",
+        "gen_ai.tool.definitions": "[{\"name\": \"search_filings\", \"description\": \"Find SEC filings for a company and form type.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"company\": {\"type\": \"string\"}, \"form\": {\"type\": \"string\"}}, \"required\": [\"company\", \"form\"]}}, {\"name\": \"fetch_sec_filing\", \"description\": \"Download a filing by accession number and return key financials as JSON.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"accession\": {\"type\": \"string\"}}, \"required\": [\"accession\"]}}]",
+        "tracelens.variant": "fixed",
+        "sentry.platform": "python",
+        "sentry.sdk.integrations": [
+          "argv",
+          "atexit",
+          "dedupe",
+          "excepthook",
+          "modules",
+          "stdlib",
+          "threading",
+          "unraisablehook"
+        ],
+        "sentry.segment.name.source": "custom",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Example Corp reported fiscal 2025 revenue of $412.8 billion in its 10-K (accession 0000320193-25-000079), up 7.7% from $383.3 billion a year earlier. The filing highlighted these risk factors: Customer concentration in two contract manufacturers; Export-control changes affecting accelerator shipments; Foreign-exchange exposure in EMEA revenue.\"}]}]",
+        "gen_ai.usage.input_tokens": 985,
+        "gen_ai.usage.output_tokens": 249,
+        "tracelens.broken_tool_calls": 0,
+        "sentry.segment.id": "99d04affb1409946",
+        "sentry.segment.name": "invoke_agent TraceLens Research Agent",
+        "sentry.sdk.name": "sentry.python",
+        "sentry.sdk.version": "3.1.0",
+        "process.runtime.name": "CPython",
+        "process.runtime.version": "3.13.5",
+        "sentry.environment": "replay-local-fixed",
+        "sentry.release": "tracelens-research-agent@1.0.0"
+      }
+    },
+    {
+      "trace_id": "7946b5da9d8741b78d3fba33c9ebb2b1",
+      "span_id": "aa1b63782e2bbb99",
+      "parent_span_id": "99d04affb1409946",
+      "name": "chat llama-3.3-70b-instruct",
+      "op": "gen_ai.chat",
+      "status": "ok",
+      "is_segment": false,
+      "start_timestamp": 1798333276.222193,
+      "end_timestamp": 1798333277.734462,
+      "duration_ms": 1512.3,
+      "attributes": {
+        "sentry.origin": "manual",
+        "sentry.trace_lifecycle": "stream",
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "replay-local",
+        "gen_ai.system": "replay-local",
+        "gen_ai.request.model": "llama-3.3-70b-instruct",
+        "gen_ai.agent.name": "TraceLens Research Agent",
+        "gen_ai.conversation.id": "conv_tracelens_after_fixed",
+        "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are TraceLens, a careful equity research assistant. Answer questions about public company filings using the tools provided. First call search_filings to locate the filing, then call fetch_sec_filing with the accession number. Only use figures that appear in tool results, cite the accession number, and say clearly when a filing could not be retrieved. Keep the final answer under 120 words.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What was Example Corp's fiscal 2025 revenue in its latest 10-K, how did it change year over year, and which risk factors did the filing highlight?\"}]}]",
+        "tracelens.variant": "fixed",
+        "gen_ai.usage.input_tokens": 140,
+        "gen_ai.usage.output_tokens": 78,
+        "gen_ai.usage.total_tokens": 218,
+        "gen_ai.response.model": "llama-3.3-70b-instruct",
+        "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_01\", \"name\": \"search_filings\", \"arguments\": \"{\\\"company\\\": \\\"Example Corp\\\", \\\"form\\\": \\\"10-K\\\"}\"}]}]",
+        "sentry.segment.id": "99d04affb1409946",
+        "sentry.segment.name": "invoke_agent TraceLens Research Agent",
+        "sentry.sdk.name": "sentry.python",
+        "sentry.sdk.version": "3.1.0",
+        "process.runtime.name": "CPython",
+        "process.runtime.version": "3.13.5",
+        "sentry.environment": "replay-local-fixed",
+        "sentry.release": "tracelens-research-agent@1.0.0"
+      }
+    },
+    {
+      "trace_id": "7946b5da9d8741b78d3fba33c9ebb2b1",
+      "span_id": "a85d2d1f0b6e4168",
+      "parent_span_id": "99d04affb1409946",
+      "name": "execute_tool search_filings",
+      "op": "gen_ai.execute_tool",
+      "status": "ok",
+      "is_segment": false,
+      "start_timestamp": 1798333277.735259,
+      "end_timestamp": 1798333277.957994,
+      "duration_ms": 222.7,
+      "attributes": {
+        "sentry.origin": "manual",
+        "sentry.trace_lifecycle": "stream",
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "search_filings",
+        "gen_ai.agent.name": "TraceLens Research Agent",
+        "gen_ai.conversation.id": "conv_tracelens_after_fixed",
+        "gen_ai.tool.call.arguments": "{\"company\": \"Example Corp\", \"form\": \"10-K\"}",
+        "tracelens.variant": "fixed",
+        "gen_ai.tool.call.result": "{\"results\": [{\"accession\": \"0000320193-25-000079\", \"form\": \"10-K\", \"company\": \"Example Corp\", \"period_end\": \"2025-09-27\"}]}",
+        "http.response.status_code": 200,
+        "tracelens.tool.upstream_attempts": 1,
+        "tracelens.tool.result_tokens": 63,
+        "tracelens.tool.raw_response_tokens": 63,
+        "sentry.segment.id": "99d04affb1409946",
+        "sentry.segment.name": "invoke_agent TraceLens Research Agent",
+        "sentry.sdk.name": "sentry.python",
+        "sentry.sdk.version": "3.1.0",
+        "process.runtime.name": "CPython",
+        "process.runtime.version": "3.13.5",
+        "sentry.environment": "replay-local-fixed",
+        "sentry.release": "tracelens-research-agent@1.0.0"
+      }
+    },
+    {
+      "trace_id": "7946b5da9d8741b78d3fba33c9ebb2b1",
+      "span_id": "906de92e66a7b0bc",
+      "parent_span_id": "99d04affb1409946",
+      "name": "chat llama-3.3-70b-instruct",
+      "op": "gen_ai.chat",
+      "status": "ok",
+      "is_segment": false,
+      "start_timestamp": 1798333277.958223,
+      "end_timestamp": 1798333279.406589,
+      "duration_ms": 1448.4,
+      "attributes": {
+        "sentry.origin": "manual",
+        "sentry.trace_lifecycle": "stream",
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "replay-local",
+        "gen_ai.system": "replay-local",
+        "gen_ai.request.model": "llama-3.3-70b-instruct",
+        "gen_ai.agent.name": "TraceLens Research Agent",
+        "gen_ai.conversation.id": "conv_tracelens_after_fixed",
+        "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are TraceLens, a careful equity research assistant. Answer questions about public company filings using the tools provided. First call search_filings to locate the filing, then call fetch_sec_filing with the accession number. Only use figures that appear in tool results, cite the accession number, and say clearly when a filing could not be retrieved. Keep the final answer under 120 words.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What was Example Corp's fiscal 2025 revenue in its latest 10-K, how did it change year over year, and which risk factors did the filing highlight?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_01\", \"name\": \"search_filings\", \"arguments\": \"{\\\"company\\\": \\\"Example Corp\\\", \\\"form\\\": \\\"10-K\\\"}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"results\\\": [{\\\"accession\\\": \\\"0000320193-25-000079\\\", \\\"form\\\": \\\"10-K\\\", \\\"company\\\": \\\"Example Corp\\\", \\\"period_end\\\": \\\"2025-09-27\\\"}]}\"}], \"tool_call_id\": \"call_01\"}]",
+        "tracelens.variant": "fixed",
+        "gen_ai.usage.input_tokens": 289,
+        "gen_ai.usage.output_tokens": 71,
+        "gen_ai.usage.total_tokens": 360,
+        "gen_ai.response.model": "llama-3.3-70b-instruct",
+        "gen_ai.response.finish_reasons": "[\"tool_calls\"]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_02\", \"name\": \"fetch_sec_filing\", \"arguments\": \"{\\\"accession\\\": \\\"0000320193-25-000079\\\"}\"}]}]",
+        "sentry.segment.id": "99d04affb1409946",
+        "sentry.segment.name": "invoke_agent TraceLens Research Agent",
+        "sentry.sdk.name": "sentry.python",
+        "sentry.sdk.version": "3.1.0",
+        "process.runtime.name": "CPython",
+        "process.runtime.version": "3.13.5",
+        "sentry.environment": "replay-local-fixed",
+        "sentry.release": "tracelens-research-agent@1.0.0"
+      }
+    },
+    {
+      "trace_id": "7946b5da9d8741b78d3fba33c9ebb2b1",
+      "span_id": "978f2685ec488641",
+      "parent_span_id": "99d04affb1409946",
+      "name": "execute_tool fetch_sec_filing",
+      "op": "gen_ai.execute_tool",
+      "status": "ok",
+      "is_segment": false,
+      "start_timestamp": 1798333279.406987,
+      "end_timestamp": 1798333284.380397,
+      "duration_ms": 4973.4,
+      "attributes": {
+        "sentry.origin": "manual",
+        "sentry.trace_lifecycle": "stream",
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "fetch_sec_filing",
+        "gen_ai.agent.name": "TraceLens Research Agent",
+        "gen_ai.conversation.id": "conv_tracelens_after_fixed",
+        "gen_ai.tool.call.arguments": "{\"accession\": \"0000320193-25-000079\"}",
+        "tracelens.variant": "fixed",
+        "gen_ai.tool.call.result": "{\"company\": \"Example Corp\", \"form\": \"10-K\", \"fiscal_year\": 2025, \"period_end\": \"2025-09-27\", \"revenue_musd\": 412800, \"prior_revenue_musd\": 383300, \"operating_income_musd\": 128400, \"risk_factors\": [\"Customer concentration in two contract manufacturers\", \"Export-control changes affecting accelerator shipments\", \"Foreign-exchange exposure in EMEA revenue\"], \"source_url\": \"https://www.sec.gov/Archives/edgar/data/example/0000320193-25-000079.txt\", \"served_from\": \"xbrl-companyfacts-mirror\"}",
+        "http.response.status_code": 200,
+        "tracelens.tool.upstream_attempts": 4,
+        "tracelens.tool.result_tokens": 188,
+        "tracelens.tool.raw_response_tokens": 188,
+        "tracelens.tool.fallback_used": true,
+        "tracelens.tool.fallback_source": "xbrl-companyfacts-mirror",
+        "tracelens.tool.backoff_s": 4.0,
+        "sentry.segment.id": "99d04affb1409946",
+        "sentry.segment.name": "invoke_agent TraceLens Research Agent",
+        "sentry.sdk.name": "sentry.python",
+        "sentry.sdk.version": "3.1.0",
+        "process.runtime.name": "CPython",
+        "process.runtime.version": "3.13.5",
+        "sentry.environment": "replay-local-fixed",
+        "sentry.release": "tracelens-research-agent@1.0.0"
+      }
+    },
+    {
+      "trace_id": "7946b5da9d8741b78d3fba33c9ebb2b1",
+      "span_id": "b1acf4159f02786c",
+      "parent_span_id": "99d04affb1409946",
+      "name": "chat llama-3.3-70b-instruct",
+      "op": "gen_ai.chat",
+      "status": "ok",
+      "is_segment": false,
+      "start_timestamp": 1798333284.380659,
+      "end_timestamp": 1798333286.377822,
+      "duration_ms": 1997.2,
+      "attributes": {
+        "sentry.origin": "manual",
+        "sentry.trace_lifecycle": "stream",
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "replay-local",
+        "gen_ai.system": "replay-local",
+        "gen_ai.request.model": "llama-3.3-70b-instruct",
+        "gen_ai.agent.name": "TraceLens Research Agent",
+        "gen_ai.conversation.id": "conv_tracelens_after_fixed",
+        "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are TraceLens, a careful equity research assistant. Answer questions about public company filings using the tools provided. First call search_filings to locate the filing, then call fetch_sec_filing with the accession number. Only use figures that appear in tool results, cite the accession number, and say clearly when a filing could not be retrieved. Keep the final answer under 120 words.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What was Example Corp's fiscal 2025 revenue in its latest 10-K, how did it change year over year, and which risk factors did the filing highlight?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_01\", \"name\": \"search_filings\", \"arguments\": \"{\\\"company\\\": \\\"Example Corp\\\", \\\"form\\\": \\\"10-K\\\"}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"results\\\": [{\\\"accession\\\": \\\"0000320193-25-000079\\\", \\\"form\\\": \\\"10-K\\\", \\\"company\\\": \\\"Example Corp\\\", \\\"period_end\\\": \\\"2025-09-27\\\"}]}\"}], \"tool_call_id\": \"call_01\"}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_02\", \"name\": \"fetch_sec_filing\", \"arguments\": \"{\\\"accession\\\": \\\"0000320193-25-000079\\\"}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"company\\\": \\\"Example Corp\\\", \\\"form\\\": \\\"10-K\\\", \\\"fiscal_year\\\": 2025, \\\"period_end\\\": \\\"2025-09-27\\\", \\\"revenue_musd\\\": 412800, \\\"prior_revenue_musd\\\": 383300, \\\"operating_income_musd\\\": 128400, \\\"risk_factors\\\": [\\\"Customer concentration in two contract manufacturers\\\", \\\"Export-control changes affecting accelerator shipments\\\", \\\"Foreign-exchange exposure in EMEA revenue\\\"], \\\"source_url\\\": \\\"https://www.sec.gov/Archives/edgar/data/example/0000320193-25-000079.txt\\\", \\\"served_from\\\": \\\"xbrl-companyfacts-mirror\\\"}\"}], \"tool_call_id\": \"call_02\"}]",
+        "tracelens.variant": "fixed",
+        "gen_ai.usage.input_tokens": 556,
+        "gen_ai.usage.output_tokens": 100,
+        "gen_ai.usage.total_tokens": 656,
+        "gen_ai.response.model": "llama-3.3-70b-instruct",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Example Corp reported fiscal 2025 revenue of $412.8 billion in its 10-K (accession 0000320193-25-000079), up 7.7% from $383.3 billion a year earlier. The filing highlighted these risk factors: Customer concentration in two contract manufacturers; Export-control changes affecting accelerator shipments; Foreign-exchange exposure in EMEA revenue.\"}]}]",
+        "sentry.segment.id": "99d04affb1409946",
+        "sentry.segment.name": "invoke_agent TraceLens Research Agent",
+        "sentry.sdk.name": "sentry.python",
+        "sentry.sdk.version": "3.1.0",
+        "process.runtime.name": "CPython",
+        "process.runtime.version": "3.13.5",
+        "sentry.environment": "replay-local-fixed",
+        "sentry.release": "tracelens-research-agent@1.0.0"
+      }
+    }
+  ],
+  "sentry": {
+    "sdk": "sentry-sdk 3.1.0",
+    "dsn_configured": true,
+    "envelopes_forwarded": 2,
+    "forward_errors": []
+  }
+}
